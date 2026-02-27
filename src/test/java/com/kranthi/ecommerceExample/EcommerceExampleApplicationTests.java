@@ -1,0 +1,13 @@
+package com.kranthi.ecommerceExample;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class EcommerceExampleApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
