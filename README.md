@@ -7,71 +7,97 @@
 
 ---
 
-## 🚀 Overview
+# 🚀 Overview
 
-This project is a **Spring Boot backend application** for an e-commerce system focused on product management.
+This project is a **Spring Boot backend for an E-Commerce system** supporting product management, cart checkout, and order processing.
 
-It includes product CRUD operations, search functionality, multipart image upload support, and database integration using JPA & MySQL.
+The system allows users to browse products, add them to a cart, and place orders. The backend handles inventory updates, order creation, and product image uploads.
 
-The backend was tested using **Postman** and integrated with an existing frontend for validation.
-
----
-
-## 🛠 Tech Stack
-
-* Java
-* Spring Boot
-* Spring Data JPA
-* Hibernate
-* MySQL
-* Maven
-* Postman (API Testing)
+All APIs were tested using **Postman** and integrated with a **React frontend**.
 
 ---
 
-## ✅ Features Implemented
+# 🛠 Tech Stack
 
-### 📦 Product Management
+* **Java 17**
+* **Spring Boot**
+* **Spring Data JPA**
+* **Hibernate**
+* **MySQL**
+* **Maven**
+* **Postman (API Testing)**
+* **React (Frontend integration)**
+
+---
+
+# ✅ Features Implemented
+
+## 📦 Product Management
 
 * Add new products
 * Update existing products
 * Delete products
 * Get all products
 * Get product by ID
-
-### 🔍 Search Functionality
-
-* Search products using keyword
-* Query parameter based filtering
-
-### 🖼 Image Upload
-
-* Multipart file upload using `@RequestPart`
-* Stores image metadata
-* Proper media type handling (resolved 415 errors)
-
-### 🗄 Database Integration
-
-* JPA entity mapping
-* BigDecimal for price precision
-* Date formatting alignment
-* Refactored primitive types to wrapper classes (`Integer`, `Boolean`) to prevent null crashes
-* Fixed JSON deserialization issues
-
-### 🧪 Testing
-
-* Fully tested using Postman
-* Integrated with frontend for validation
-* Resolved:
-
-    * 415 Unsupported Media Type errors
-    * Null-to-primitive mapping issues
-    * URL mapping mismatches
-    * Date format inconsistencies
+* Search products by keyword
 
 ---
 
-## 📂 Project Structure
+## 🖼 Image Upload
+
+* Multipart image upload using `@RequestPart`
+* Image metadata stored in database
+* Proper content type handling
+* Fixed **415 Unsupported Media Type errors**
+
+---
+
+## 🛒 Cart & Checkout Flow
+
+* Add products to cart
+* Checkout with customer details
+* Order creation from cart items
+* Multiple product purchase support
+
+---
+
+## 🧾 Order Management
+
+* Generate unique order IDs
+* Create orders with multiple order items
+* DTO based request/response mapping
+* Order response returned with item summary
+
+Example response:
+
+```
+Order ID: ORD8A1F3C2B
+Customer: Kranthi
+Items:
+ - HP Spectre x360 (Qty:1)
+ - Lenovo Legion 5 (Qty:1)
+```
+
+---
+
+## 📦 Inventory Management
+
+* Automatic stock reduction on purchase
+* Prevents inconsistent inventory state
+
+---
+
+## 🗄 Database Integration
+
+* JPA entity relationships
+* `BigDecimal` used for price precision
+* Date handling with `LocalDate`
+* Refactored primitives to wrapper types (`Integer`, `Boolean`)
+* Fixed JSON deserialization issues
+
+---
+
+# 📂 Project Structure
 
 ```
 src
@@ -79,50 +105,48 @@ src
  ├── service
  ├── repository
  ├── model
+ │    └── dto
  └── resources
 ```
 
 ---
 
-## 📡 API Endpoints Documentation
+# 📡 API Endpoints
 
-### 🔹 Get All Products
+## Product APIs
+
+### Get All Products
 
 ```
 GET /api/product
 ```
 
-### 🔹 Get Product By ID
+### Get Product By ID
 
 ```
 GET /api/product/{id}
 ```
 
-### 🔹 Search Products
+### Search Products
 
 ```
 GET /api/product/search?keyword={keyword}
 ```
 
-### 🔹 Add Product (With Image Upload)
+### Add Product
 
 ```
 POST /api/product
 Content-Type: multipart/form-data
 ```
 
-**Form Data Fields:**
-
-* `product` → JSON object
-* `imageFile` → Image file
-
-### 🔹 Update Product
+### Update Product
 
 ```
 PUT /api/product/{id}
 ```
 
-### 🔹 Delete Product
+### Delete Product
 
 ```
 DELETE /api/product/{id}
@@ -130,19 +154,48 @@ DELETE /api/product/{id}
 
 ---
 
-## ⚙ Configuration
+## Order APIs
 
-⚠ `application.properties` is intentionally ignored for security reasons.
+### Place Order
 
-Create your own file at:
+```
+POST /api/orders/place
+```
+
+Example Request:
+
+```
+{
+  "customerName": "Kranthi",
+  "email": "kranthij403@gmail.com",
+  "items": [
+    {
+      "productId": 9,
+      "quantity": 1
+    },
+    {
+      "productId": 10,
+      "quantity": 1
+    }
+  ]
+}
+```
+
+---
+
+# ⚙ Configuration
+
+⚠ `application.properties` is ignored for security reasons.
+
+Create your own file:
 
 ```
 src/main/resources/application.properties
 ```
 
-Example configuration:
+Example:
 
-```properties
+```
 spring.datasource.url=jdbc:mysql://localhost:3306/ecommerce_db
 spring.datasource.username=your_username
 spring.datasource.password=your_password
@@ -153,40 +206,36 @@ spring.jpa.show-sql=true
 
 ---
 
-## 🧠 What I Learned
+# 🧠 What I Learned
 
-* Proper use of `@RequestPart` vs `@RequestBody`
 * Handling multipart file uploads in Spring Boot
-* Why primitive types (`int`, `boolean`) fail with NULL values
-* Importance of wrapper classes in JPA
-* Debugging content-type issues
-* Ensuring frontend-backend API contract alignment
-* Managing date format mismatches between HTML and backend
+* DTO based API design
+* Entity relationships with JPA
+* Fixing content-type and deserialization errors
+* Managing backend–frontend API contracts
+* Preventing null crashes using wrapper types
+* Implementing order processing logic
 
-This project strengthened my understanding of backend system design and API precision.
-
----
-
-## 🔜 Upcoming Features
-
-In the next few days, I plan to add:
-
-* 🛍 Order management system
-* 🧾 Order history tracking
-* 📦 Inventory auto-update on purchase
-* 🔐 Basic authentication layer
-* 🛒 Cart functionality (backend logic)
-* Validation improvements
+This project significantly improved my understanding of **backend architecture and REST API design**.
 
 ---
 
-## 📌 Status
+# 🔜 Upcoming Improvements
 
-Backend development in progress.
-Continuously improving architecture and adding new features.
+* Order history endpoint
+* Authentication & authorization
+* Pagination for product listing
+* Input validation
+* Payment gateway integration
 
 ---
 
-## 👨‍💻 Author
+# 📌 Status
+
+🚧 **Actively improving and adding new backend features**
+
+---
+
+# 👨‍💻 Author
 
 **Kranthi J**
